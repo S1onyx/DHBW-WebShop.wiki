@@ -51,11 +51,20 @@ DATABASE_URL=postgres://postgres:postgres@db:5432/webshop
 
 ## 🧪 Testing Locally
 
-You can use a GUI like [pgAdmin](https://www.pgadmin.org/) or CLI tools:
+You can use a GUI like DBeaver...
 
 ```bash
-docker exec -it webshop_db psql -U postgres -d webshop
+./start.sh
 ```
+
+start the docker-compose normally, you can reach the database now with:
+
+	•	Datenbanktyp: PostgreSQL
+	•	Host: localhost
+	•	Port: 5432
+	•	Datenbank: webshop
+	•	Benutzer: postgres
+	•	Passwort: postgres
 
 ---
 
