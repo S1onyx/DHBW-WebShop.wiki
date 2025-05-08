@@ -53,7 +53,7 @@ You can run the backend with `nodemon` and the frontend with `vite` (live reload
 ### Windows
 
 ```cmd
-start.bat --dev
+start.bat
 ```
 
 Optional: Reset the DB too:
@@ -61,6 +61,14 @@ Optional: Reset the DB too:
 ```bash
 ./start.sh --dev --resetDB
 ```
+
+In order to start the project in dev mode, use git bash! start.bat doesn't support the --dev flag.
+
+---
+
+## Common issues
+
+If the live server function is not working, try `npx vite --force` in /frontend or /backend, depending where the problem occurs.
 
 ---
 
