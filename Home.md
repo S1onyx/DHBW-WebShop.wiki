@@ -9,11 +9,11 @@ This wiki explains how to get started, configure, and run the DHBW WebShop.
 - Docker & Docker Compose
 - Unix-based shell (Linux/macOS or WSL)
 - Git (optional for cloning)
-- (for dev mode) Node.js and npm
+- Node.js + npm (required only for development mode)
 
 ---
 
-## 🚀 Starting the Project
+## 🚀 How to Start the Project
 
 ### macOS/Linux
 
@@ -31,10 +31,36 @@ cd DHBW-WebShop
 start.bat
 ```
 
-Docker Compose will:
+This will:
+
+- Build all Docker containers
 - Start PostgreSQL
 - Start the Node.js backend
 - Serve the frontend via nginx
+
+---
+
+## 🔁 Dev Mode (Live Development)
+
+You can run the backend with `nodemon` and the frontend with `vite` (live reload):
+
+### macOS/Linux
+
+```bash
+./start.sh --dev
+```
+
+### Windows
+
+```cmd
+start.bat --dev
+```
+
+Optional: Reset the DB too:
+
+```bash
+./start.sh --dev --resetDB
+```
 
 ---
 
@@ -47,7 +73,7 @@ DATABASE_URL=postgres://postgres:postgres@db:5432/webshop
 PORT=3000
 ```
 
-In Docker, these are set directly in `docker-compose.yml`.
+In Docker, they are defined directly in `docker-compose.yml`.
 
 ---
 
@@ -57,8 +83,8 @@ In Docker, these are set directly in `docker-compose.yml`.
 |-----------|------------------------------|------|
 | `db`      | PostgreSQL database          | 5432 |
 | `backend` | Node.js API server           | 3000 |
-| `frontend`| Static HTML/CSS/JS site      | 1337 |
-| `nginx`   | Reverse proxy and frontend   | 80   |
+| `frontend`| Static HTML/CSS/JS site      | —    |
+| `nginx`   | Reverse proxy and frontend   | 80 → 1337 locally |
 
 ---
 
@@ -67,7 +93,7 @@ In Docker, these are set directly in `docker-compose.yml`.
 - `frontend/` – HTML/CSS/JS
 - `backend/` – API and database logic
 - `docker/` – Dockerfiles and nginx config
-- `start.sh` / `start.bat` – Startup scripts
+- `start.sh` / `start.bat` – Startup scripts for Linux/macOS and Windows
 
 ---
 
@@ -79,10 +105,4 @@ To remove all containers and volumes:
 docker compose down -v
 ```
 
-Then re-run:
-
-```bash
-./start.sh
-# or on Windows
-start.bat
-```
+Then re-run the script as shown above.
