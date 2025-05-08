@@ -57,7 +57,7 @@ In Docker, these are set directly in `docker-compose.yml`.
 |-----------|------------------------------|------|
 | `db`      | PostgreSQL database          | 5432 |
 | `backend` | Node.js API server           | 3000 |
-| `frontend`| Static HTML/CSS/JS site      | —    |
+| `frontend`| Static HTML/CSS/JS site      | 1337 |
 | `nginx`   | Reverse proxy and frontend   | 80   |
 
 ---
