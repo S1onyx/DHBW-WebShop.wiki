@@ -5,6 +5,8 @@ The application uses **PostgreSQL** as its relational database.
 ---
 
 ## 🧾 Schema
+![Bildschirmfoto 2025-05-07 um 14 34 34](https://github.com/user-attachments/assets/0b4c4e99-7043-4eae-b792-839808916aff)
+
 
 Defined in `backend/db/init.sql`:
 
