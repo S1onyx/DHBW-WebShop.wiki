@@ -5,36 +5,30 @@ The application uses **PostgreSQL** as its relational database.
 ---
 
 ## 🧾 Schema
-![Bildschirmfoto 2025-05-07 um 14 34 34](https://github.com/user-attachments/assets/0b4c4e99-7043-4eae-b792-839808916aff)
 
+The schema is defined in `backend/db/init.sql`. Tables include:
 
-Defined in `backend/db/init.sql`:
+- `users`, `roles`, `products`, `categories`
+- `product_images`, `wishlists`, `carts`, `orders`, `reviews`, etc.
 
-```sql
-CREATE TABLE IF NOT EXISTS products (
-  id SERIAL PRIMARY KEY,
-  name TEXT NOT NULL,
-  price NUMERIC(10, 2) NOT NULL
-);
-```
+Each table uses appropriate foreign keys and cascading rules to ensure data integrity and normalization.
 
 ---
 
 ## 🌱 Seed Data
 
-Also in `init.sql`:
+Also in `init.sql`, demo data for:
 
-```sql
-INSERT INTO products (name, price) VALUES
-('Produkt A', 9.99),
-('Produkt B', 19.99);
-```
+- roles
+- users
+- products
+- images, reviews, carts, wishlists, and orders
 
 ---
 
 ## ⚙️ Configuration
 
-Docker Compose provides a `postgres:16` image. Configuration is handled via environment variables:
+Docker Compose uses a `postgres:16` image and provides initial setup:
 
 ```yaml
 environment:
@@ -43,9 +37,9 @@ environment:
   POSTGRES_DB: webshop
 ```
 
-The backend connects via:
+Backend connects using:
 
-```
+```env
 DATABASE_URL=postgres://postgres:postgres@db:5432/webshop
 ```
 
@@ -53,26 +47,27 @@ DATABASE_URL=postgres://postgres:postgres@db:5432/webshop
 
 ## 🧪 Testing Locally
 
-You can use a GUI like DBeaver...
+Start the DB using:
 
 ```bash
 ./start.sh
 ```
 
-start the docker-compose normally, you can reach the database now with:
+Then connect using a GUI like DBeaver:
 
-	•	Datenbanktyp: PostgreSQL
-	•	Host: localhost
-	•	Port: 5432
-	•	Datenbank: webshop
-	•	Benutzer: postgres
-	•	Passwort: postgres
+- **Type:** PostgreSQL
+- **Host:** localhost
+- **Port:** 5432
+- **Database:** webshop
+- **User:** postgres
+- **Password:** postgres
 
 ---
 
 ## 🔄 Reset Database
 
+To wipe the DB and re-seed data:
+
 ```bash
 docker compose down -v && ./start.sh
 ```
-This resets the volume and re-runs the `init.sql` script.
