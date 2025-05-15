@@ -13,7 +13,8 @@ The schema is defined in `backend/db/init.sql`. Tables include:
 
 Each table uses appropriate foreign keys and cascading rules to ensure data integrity and normalization.
 
-<img width="582" alt="Bildschirmfoto 2025-05-15 um 14 27 43" src="https://github.com/user-attachments/assets/08a81deb-b299-427d-a2e6-965b47cd55b5" />
+<img width="779" alt="Bildschirmfoto 2025-05-15 um 15 05 41" src="https://github.com/user-attachments/assets/c4098152-70be-47ae-9206-62f449b1ab3b" />
+
 
 
 ---
