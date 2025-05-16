@@ -75,7 +75,8 @@ fetch(`/api/products/${id}`)
   });
 ```
 ## ✅ Checkliste für neue Seiten
-** Neue HTML-Datei angelegt**
+
+**Neue HTML-Datei angelegt**
 
  **div#header und div#footer enthalten**
 
