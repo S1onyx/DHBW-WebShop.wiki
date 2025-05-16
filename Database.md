@@ -17,31 +17,8 @@ Each table uses appropriate foreign keys and cascading rules to ensure data inte
 
 erDiagram
 
-  roles ||--o{ users : "has"
-  users ||--o{ products : "sells"
-  users ||--o{ wishlists : "has"
-  users ||--|| carts : "owns"
-  users ||--o{ orders : "places"
-  users ||--o{ reviews : "writes"
-
-  categories ||--o{ products : "categorizes"
-  categories ||--o{ categories : "has subcategory"
-
-  products ||--o{ product_images : "has"
-  products ||--o{ wishlist_items : "can be"
-  products ||--o{ cart_items : "can be"
-  products ||--o{ order_items : "can be"
-  products ||--o{ reviews : "receives"
-
-  wishlists ||--o{ wishlist_items : "contains"
-  carts ||--o{ cart_items : "contains"
-  orders ||--o{ order_items : "contains"
-
-  roles {
-    int id PK
-    varchar name
-  }
-
+  %% --- USER MANAGEMENT ---
+  roles ||--o{ users : has
   users {
     int id PK
     varchar first_name
@@ -57,13 +34,25 @@ erDiagram
     varchar country
     timestamp created_at
   }
+  roles {
+    int id PK
+    varchar name
+  }
+
+  %% --- PRODUCT CATALOG ---
+  categories ||--o{ products : categorizes
+  categories ||--o{ categories : has_subcategory
+  products ||--o{ product_images : has
+  products ||--o{ wishlist_items : appears_in
+  products ||--o{ cart_items : appears_in
+  products ||--o{ order_items : appears_in
+  products ||--o{ reviews : receives
 
   categories {
     int id PK
     varchar name
     int parent_id FK
   }
-
   products {
     int id PK
     int seller_id FK
@@ -74,7 +63,6 @@ erDiagram
     int stock
     timestamp created_at
   }
-
   product_images {
     int id PK
     int product_id FK
@@ -83,24 +71,27 @@ erDiagram
     boolean is_primary
   }
 
+  %% --- CUSTOMER INTERACTION ---
+  users ||--o{ wishlists : has
+  wishlists ||--o{ wishlist_items : contains
+  users ||--|| carts : owns
+  carts ||--o{ cart_items : contains
+
   wishlists {
     int id PK
     varchar name
     int customer_id FK
   }
-
   wishlist_items {
     int id PK
     int wishlist_id FK
     int product_id FK
     int quantity
   }
-
   carts {
     int id PK
     int customer_id FK
   }
-
   cart_items {
     int id PK
     int cart_id FK
@@ -108,30 +99,36 @@ erDiagram
     int quantity
   }
 
+  %% --- ORDER SYSTEM ---
+  users ||--o{ orders : places
+  orders ||--o{ order_items : contains
+
   orders {
     int id PK
     int customer_id FK
-    timestamp order_date
-    numeric total_price
+    timestamp created_at
     varchar status
   }
-
   order_items {
     int id PK
     int order_id FK
     int product_id FK
     int quantity
-    numeric unit_price
+    numeric price
   }
+
+  %% --- REVIEWS ---
+  users ||--o{ reviews : writes
 
   reviews {
     int id PK
     int customer_id FK
     int product_id FK
-    numeric rating
+    int rating
     text comment
     timestamp created_at
   }
+
 ```
 
 ---
