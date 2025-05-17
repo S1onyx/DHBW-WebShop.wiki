@@ -7,26 +7,28 @@ This project uses **Docker Compose** to orchestrate the full-stack webshop — i
 ## 📦 Containers Overview
 
 ```mermaid
-flowchart LR
-  subgraph WebShop
-    DB[(PostgreSQL 16)]
-    BE([Node.js Backend])
-    FE([Static Frontend])
-    NGINX([Nginx Proxy])
+flowchart TD
+  subgraph "🛒 DHBW WebShop Stack"
+    direction LR
+
+    DB[(🗄️ PostgreSQL 16<br/>Relationale Datenbank)]
+    BACKEND([⚙️ Node.js Backend<br/>REST API Server])
+    FRONTEND([🌐 Statisches Frontend<br/>HTML / CSS / JS])
+    NGINX([🔁 Nginx Proxy<br/>Reverse Proxy + Port 1337])
   end
 
-  DB <--> BE
-  BE <--> NGINX
-  FE --> NGINX
+  DB -- "verbindet sich über<br/>DATABASE_URL" --> BACKEND
+  BACKEND -- "/api/* Endpunkte" --> NGINX
+  FRONTEND -- "Statische Seiten<br/>(index.html, JS etc.)" --> NGINX
 
-  classDef db fill:#f9f,stroke:#333,stroke-width:1px;
-  classDef backend fill:#bbf,stroke:#333,stroke-width:1px;
-  classDef frontend fill:#bfb,stroke:#333,stroke-width:1px;
-  classDef proxy fill:#ffb,stroke:#333,stroke-width:1px;
+  classDef db fill:#fdf6e3,stroke:#657b83,stroke-width:2px,color:#586e75;
+  classDef backend fill:#e0f7fa,stroke:#00796b,stroke-width:2px,color:#004d40;
+  classDef frontend fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#bf360c;
+  classDef proxy fill:#ede7f6,stroke:#673ab7,stroke-width:2px,color:#311b92;
 
   class DB db;
-  class BE backend;
-  class FE frontend;
+  class BACKEND backend;
+  class FRONTEND frontend;
   class NGINX proxy;
 ```
 
