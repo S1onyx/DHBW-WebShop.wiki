@@ -14,7 +14,6 @@ The schema is defined in `backend/db/init.sql`. Tables include:
 Each table uses appropriate foreign keys and cascading rules to ensure data integrity and normalization.
 
 ```mermaid
-
 erDiagram
 
   %% --- USER MANAGEMENT ---
@@ -107,6 +106,7 @@ erDiagram
     int id PK
     int customer_id FK
     timestamp created_at
+    numeric total_price
     varchar status
   }
   order_items {
@@ -114,7 +114,7 @@ erDiagram
     int order_id FK
     int product_id FK
     int quantity
-    numeric price
+    numeric unit_price
   }
 
   %% --- REVIEWS ---
@@ -124,29 +124,31 @@ erDiagram
     int id PK
     int customer_id FK
     int product_id FK
-    int rating
+    numeric rating
     text comment
     timestamp created_at
   }
-
 ```
 
 ---
 
 ## 🌱 Seed Data
 
-Also in `init.sql`, demo data for:
+Initial demo data is defined in `backend/db/init.sql`:
 
-- roles
-- users
-- products
-- images, reviews, carts, wishlists, and orders
+- `roles`: Admin, Seller, Customer
+- `categories`: hierarchical (e.g. Pixel Art → Animals)
+- `users`: sample customers and sellers
+- `products` and `product_images`
+- `reviews`, `carts`, `wishlists`, `orders`
+
+This allows you to test the webshop locally with realistic records.
 
 ---
 
 ## ⚙️ Configuration
 
-Docker Compose uses a `postgres:16` image and provides initial setup:
+Docker Compose uses a `postgres:16` image with the following environment:
 
 ```yaml
 environment:
@@ -155,7 +157,7 @@ environment:
   POSTGRES_DB: webshop
 ```
 
-Backend connects using:
+The backend connects via:
 
 ```env
 DATABASE_URL=postgres://postgres:postgres@db:5432/webshop
@@ -165,13 +167,19 @@ DATABASE_URL=postgres://postgres:postgres@db:5432/webshop
 
 ## 🧪 Testing Locally
 
-Start the DB using:
+To launch the full stack:
 
 ```bash
 ./start.sh
 ```
 
-Then connect using a GUI like DBeaver:
+Or, for dev mode (with live-reload of frontend/backend):
+
+```bash
+./start.sh --dev
+```
+
+You can then connect to the DB using a GUI (e.g. DBeaver):
 
 - **Type:** PostgreSQL
 - **Host:** localhost
@@ -184,8 +192,16 @@ Then connect using a GUI like DBeaver:
 
 ## 🔄 Reset Database
 
-To wipe the DB and re-seed data:
+To wipe the DB and re-seed everything:
 
 ```bash
-docker compose down -v && ./start.sh
+./start.sh --resetDB
 ```
+
+Or in dev mode:
+
+```bash
+./start.sh --dev --resetDB
+```
+
+This will run the SQL in `backend/db/init.sql` to recreate the schema and demo data.
