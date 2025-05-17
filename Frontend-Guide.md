@@ -1,4 +1,4 @@
-# 📄 Anleitung: Neue HTML-Seite erstellen (für GitHub Pages / Wiki geeignet)
+# 📄 Anleitung: Neue HTML-Seite erstellen
 ## Diese Seite erklärt, wie du eine neue HTML-Seite erstellst, die sich in das bestehende System mit dynamisch geladenem Header, Footer und optionalen API-Inhalten einfügt.
 
 ### 🧱 Grundstruktur einer neuen Seite
