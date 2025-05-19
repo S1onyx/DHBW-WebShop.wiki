@@ -99,11 +99,14 @@ To run them:
 
 Only these fields are allowed: `name`, `description`, `price`, `stock`
 
-**Example:**
+You can put in the body at least 1 up to 4 of the fields
+
+**Example Body (full):**
 
 ```json
 {
   "name": "New Product Name",
+  "desciption": "littel product description"
   "price": 99.99,
   "stock": 12
 }
