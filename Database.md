@@ -18,6 +18,7 @@ erDiagram
 
   %% --- USER MANAGEMENT ---
   roles ||--o{ users : has
+  user_status ||--o{ users : has
   users {
     int id PK
     varchar first_name
@@ -26,6 +27,7 @@ erDiagram
     varchar email
     text password_hash
     int role_id FK
+    int status_id FK
     varchar street
     varchar house_number
     varchar postal_code
@@ -34,6 +36,10 @@ erDiagram
     timestamp created_at
   }
   roles {
+    int id PK
+    varchar name
+  }
+  user_status {
     int id PK
     varchar name
   }
@@ -72,9 +78,12 @@ erDiagram
 
   %% --- CUSTOMER INTERACTION ---
   users ||--o{ wishlists : has
-  wishlists ||--o{ wishlist_items : contains
   users ||--|| carts : owns
+  wishlists ||--o{ wishlist_items : contains
   carts ||--o{ cart_items : contains
+  wishlists ||--o{ wishlist_permission : shared_with
+  users ||--o{ wishlist_permission : has_permission
+  permission ||--o{ wishlist_permission : defines
 
   wishlists {
     int id PK
@@ -86,6 +95,16 @@ erDiagram
     int wishlist_id FK
     int product_id FK
     int quantity
+  }
+  wishlist_permission {
+    int id PK
+    int wishlist_id FK
+    int user_id FK
+    int permission FK
+  }
+  permission {
+    int id PK
+    varchar permission
   }
   carts {
     int id PK
@@ -101,13 +120,14 @@ erDiagram
   %% --- ORDER SYSTEM ---
   users ||--o{ orders : places
   orders ||--o{ order_items : contains
+  order_status ||--o{ orders : has
 
   orders {
     int id PK
     int customer_id FK
-    timestamp created_at
+    timestamp order_date
     numeric total_price
-    varchar status
+    int status_id FK
   }
   order_items {
     int id PK
@@ -115,6 +135,10 @@ erDiagram
     int product_id FK
     int quantity
     numeric unit_price
+  }
+  order_status {
+    int id PK
+    varchar name
   }
 
   %% --- REVIEWS ---
