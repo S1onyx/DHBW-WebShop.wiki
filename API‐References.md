@@ -139,16 +139,17 @@ Only these fields are allowed: `name`, `description`, `price`, `stock`
 
 ```json
 {
-  "first_name": "Simon",
-  "last_name": "Riedinger",
-  "username": "s1onyx",
-  "email": "simon@example.com",
-  "street": "Example Street",
-  "house_number": "12a",
-  "postal_code": "12345",
-  "city": "Sampletown",
-  "country": "Germany",
-  "role": "Customer"
+  "first_name": "Alisha",
+  "last_name": "Daniels",
+  "username": "user1",
+  "email": "user1@example.com",
+  "street": "Mcdowell Harbor",
+  "house_number": "3",
+  "postal_code": "05783",
+  "city": "Michellefurt",
+  "country": "Nigeria",
+  "role": "Customer",
+  "status": "validated"
 }
 ```
 
