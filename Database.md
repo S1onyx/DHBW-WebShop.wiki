@@ -158,13 +158,53 @@ erDiagram
 
 ## 🌱 Seed Data
 
-Initial demo data is defined in `backend/db/init.sql`:
+The following static reference data is inserted directly in the `scheme.sql` file:
 
-- `roles`: Admin, Seller, Customer
-- `categories`: hierarchical (e.g. Pixel Art → Animals)
-- `users`: sample customers and sellers
-- `products` and `product_images`
-- `reviews`, `carts`, `wishlists`, `orders`
+`permission`
+| ID | Permission  |
+|----|-------------|
+| 1  | readOnly    |
+| 2  | write       |
+
+`user_status`
+| ID | Status        |
+|----|---------------|
+| 1  | validated     |
+| 2  | notValidated  |
+
+`order_status`
+| ID | Status      |
+|----|-------------|
+| 1  | Pending     |
+| 2  | Processing  |
+| 3  | Shipped     |
+| 4  | Delivered   |
+| 5  | Cancelled   |
+
+`roles`
+| ID | Role      |
+|----|-----------|
+| 1  | Admin     |
+| 2  | Seller    |
+| 3  | Customer  |
+
+Initial demo data is defined in `backend/db/xx_table_seed.sql`:
+the INSETS will be executed in this special order
+
+- `categories`
+- `users`
+- `products`
+- `productImages`
+- `wishlists`
+- `wishlistItems`
+- `carts`
+- `cartItems`
+- `orders`
+- `orderItems`
+- `reviews`
+- `wishlistPermissions`
+
+
 
 This allows you to test the webshop locally with realistic records.
 
