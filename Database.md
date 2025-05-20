@@ -170,7 +170,7 @@ The following static reference data is inserted directly in the `scheme.sql` fil
 | ID | Status        |
 |----|---------------|
 | 1  | validated     |
-| 2  | notValidated  |
+| 2  | notValidated (default) |
 
 `order_status`
 | ID | Status      |
@@ -186,7 +186,7 @@ The following static reference data is inserted directly in the `scheme.sql` fil
 |----|-----------|
 | 1  | Admin     |
 | 2  | Seller    |
-| 3  | Customer  |
+| 3  | Customer (default) |
 
 Initial demo data is defined in `backend/db/xx_table_seed.sql`:
 the INSETS will be executed in this special order
