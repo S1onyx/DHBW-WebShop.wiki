@@ -810,17 +810,24 @@ handler: withAuth(
 
 ```mermaid
 graph TD
-  A[Client] --> B[Router]
-  B --> C[getAllProducts]
-  B --> D[getProductById]
-  B --> E[putProduct]
-  B --> F[deleteProduct]
-  B --> G[getUserById]
-  C --> H[(Database)]
-  D --> H
-  E --> H
-  F --> H
-  G --> H
+    A[Client Request: /api/products/:id] -->|HTTP GET| B[Node.js http server]
+    B --> C[router.js]
+
+    C --> D{Path matches?}
+    D -->|Yes| E[getProductById handler]
+    D -->|No| Z[Return 404]
+
+    E --> F[withAuth middleware]
+    F --> G[requireRole / requireOwnership]
+    G -->|Authorized| H[getProductByIdModel]
+
+    H --> I[(PostgreSQL)]
+    I --> H
+    H --> J[Return product JSON]
+    J --> K[Send Response to Client]
+
+    G -->|Not authorized| Y[Return 403]
+    F -->|Not authenticated| X[Return 401]
 ```
 
 ---
