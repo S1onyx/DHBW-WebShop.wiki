@@ -7,16 +7,27 @@ The backend is a lightweight **Node.js server without Express**, meaning all rou
 
 ## 🔎 Overview of all Endpoints
 
-| Method | Path                      | Description                    |
-|--------|---------------------------|--------------------------------|
-| GET    | `/api/products`           | List all products              |
-| GET    | `/api/products/:id`       | Get product details            |
-| PUT    | `/api/products/:id`       | Update product                 |
-| DELETE | `/api/products/:id`       | Delete product                 |
-| GET    | `/api/users/:id`          | Get user information           |
-
----
-
+| Methode | Pfad                                      | Beschreibung                          | Authentifizierung |
+|---------|-------------------------------------------|---------------------------------------|-------------------|
+| POST    | `/api/auth/login`                         | Login mit E-Mail/Benutzername & Passwort | ❌                |
+| POST    | `/api/auth/logout`                        | Logout durch Löschen des Tokens       | ✅                |
+| POST    | `/api/auth/register`                      | Neues Benutzerkonto registrieren      | ❌                |
+| GET     | `/api/auth/verify?token=...`              | Konto durch Token verifizieren        | ❌                |
+| POST    | `/api/auth/request-reset`                 | Passwort-Zurücksetzen anfordern       | ❌                |
+| POST    | `/api/auth/reset?token=...`               | Passwort mit Token ändern             | ❌                |
+| POST    | `/api/auth/resend-verification`           | Bestätigungslink erneut senden        | ❌                |
+| GET     | `/api/products`                           | Alle Produkte abrufen                 | ❌                |
+| GET     | `/api/products/:id`                       | Einzelnes Produkt abrufen             | ❌                |
+| PUT     | `/api/products/:id`                       | Produkt bearbeiten (Seller/Admin)     | ✅                |
+| DELETE  | `/api/products/:id`                       | Produkt löschen (Seller/Admin)        | ✅                |
+| POST    | `/api/products/:id/images`                | Bild zum Produkt hinzufügen           | ✅                |
+| PUT     | `/api/products/images/:imageId`           | Produktbild bearbeiten                | ✅                |
+| DELETE  | `/api/products/images/:imageId`           | Produktbild löschen                   | ✅                |
+| GET     | `/api/users/:id`                          | Benutzerinfo abrufen                  | ✅ (Owner/Admin)  |
+| PUT     | `/api/users/:id`                          | Benutzerinfo bearbeiten               | ✅ (Owner/Admin)  |
+| PUT     | `/api/admin/users/:id`                    | Benutzerinfo bearbeiten (Admin)       | ✅ (Admin)        |
+| DELETE  | `/api/users/:id`                          | Benutzer löschen                      | ✅ (Owner/Admin)  |
+| GET     | `/api/users`                              | Alle Benutzer abrufen (Admin)         | ✅ (Admin)        |
 
 ---
 
@@ -27,11 +38,8 @@ To run them:
 
 1. Install [Bruno](https://www.usebruno.com/)
 2. Import project:  
-   `test/bruno/bruno.json`
-3. Run the tests:
-   - `getAllProducts`
-   - `getProductsById`
-   - `deleteProduct`
+   `test/bruno/...`
+3. Run the tests
 
 > The API runs locally at `http://localhost:3000/`.
 
@@ -180,7 +188,7 @@ req.on('end', () => {
 
 ---
 
-## 📊 Data Flow Diagram (Mermaid)
+## 📊 Exempel Data Flow Diagram
 
 ```mermaid
 graph TD
@@ -199,15 +207,4 @@ graph TD
 
 ---
 
-## ✅ Linked Bruno Test Files
-
-| API Endpoint               | Bruno File                                |
-|----------------------------|--------------------------------------------|
-| `GET /api/products`        | `getAllProducts.bru`                       |
-| `GET /api/products/:id`    | `getProductsById.bru`                      |
-| `PUT /api/products/:id`    | `postProduct.bru` *(actually PUT!)*        |
-| `DELETE /api/products/:id` | `deleteProduct.bru`                        |
-| `GET /api/users/:id`       | `getUserById.bru`                          |
-
----
 
