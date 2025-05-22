@@ -177,12 +177,16 @@ Deletes a product by its ID.
 
 ---
 
+# 🔐 Auth API Reference
+
+---
+
 ## `POST /api/auth/register`
 
-### Beschreibung
+** Beschreibung **
 Registriert einen neuen Benutzer. Sendet einen Verifizierungslink per Konsole.
 
-### Body (JSON)
+** Body (JSON) **
 
 ```json
 {
@@ -199,7 +203,7 @@ Registriert einen neuen Benutzer. Sendet einen Verifizierungslink per Konsole.
 }
 ```
 
-### Erfolgreiche Antwort
+** Erfolgreiche Antwort **
 
 ```json
 {
@@ -209,7 +213,7 @@ Registriert einen neuen Benutzer. Sendet einen Verifizierungslink per Konsole.
 }
 ```
 
-### Fehlerfälle
+** Fehlerfälle **
 
 | Code | Beschreibung                        |
 |------|-------------------------------------|
@@ -219,12 +223,12 @@ Registriert einen neuen Benutzer. Sendet einen Verifizierungslink per Konsole.
 
 ---
 
-## `POST /api/auth/login`
+### `POST /api/auth/login`
 
-### Beschreibung
+** Beschreibung **
 Meldet den Benutzer mit E-Mail oder Username + Passwort an. Setzt HttpOnly-Cookie.
 
-### Body (JSON)
+** Body (JSON) **
 
 ```json
 {
@@ -233,7 +237,7 @@ Meldet den Benutzer mit E-Mail oder Username + Passwort an. Setzt HttpOnly-Cooki
 }
 ```
 
-### Erfolgreiche Antwort
+** Erfolgreiche Antwort **
 
 ```json
 {
@@ -247,7 +251,7 @@ Meldet den Benutzer mit E-Mail oder Username + Passwort an. Setzt HttpOnly-Cooki
 }
 ```
 
-### Fehlerfälle
+** Fehlerfälle **
 
 | Code | Beschreibung                          |
 |------|---------------------------------------|
@@ -258,7 +262,7 @@ Meldet den Benutzer mit E-Mail oder Username + Passwort an. Setzt HttpOnly-Cooki
 
 ---
 
-## `POST /api/auth/logout`
+### `POST /api/auth/logout`
 
 ### Beschreibung
 Löscht den Access-Token-Cookie.
