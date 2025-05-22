@@ -510,28 +510,300 @@ Gibt eine Liste aller Benutzer zurück. Nur für Admins sichtbar.
 
 ---
 
+### `POST /api/auth/register`
 
+**Beschreibung**  
+Registriert einen neuen Benutzer. Sendet einen Verifizierungslink per Konsole.
 
-## 🧠 Technical Note: No Express
+**Body (JSON)**
+
+```json
+{
+  "first_name": "Max",
+  "last_name": "Muster",
+  "username": "maxmuster",
+  "email": "max@example.com",
+  "password": "Passwort123!",
+  "street": "Straße",
+  "house_number": "12",
+  "postal_code": "12345",
+  "city": "Musterstadt",
+  "country": "Deutschland"
+}
+```
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "message": "User registered. Please verify your email.",
+  "data": { "verificationToken": "abc123..." }
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                        |
+|------|-------------------------------------|
+| 400  | Ungültiges Format, Felder fehlen    |
+| 400  | Unsicheres Passwort oder Email      |
+| 500  | Datenbankfehler                     |
+
+---
+
+### `POST /api/auth/login`
+
+**Beschreibung**  
+Loggt einen Benutzer mit Email oder Username + Passwort ein.
+
+**Body (JSON)**
+
+```json
+{
+  "email": "max@example.com",
+  "password": "Passwort123!"
+}
+```
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "message": "Login successful",
+  "data": {
+    "id": 42,
+    "username": "maxmuster",
+    "role_id": 3
+  }
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                       |
+|------|------------------------------------|
+| 400  | Fehlende Felder                    |
+| 401  | Falsche Zugangsdaten               |
+| 403  | Account nicht validiert            |
+| 500  | Serverfehler beim Login            |
+
+---
+
+### `POST /api/auth/logout`
+
+**Beschreibung**  
+Loggt den Benutzer aus und löscht das Auth-Cookie.
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "message": "Logged out"
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung              |
+|------|---------------------------|
+| 500  | Serverfehler beim Logout  |
+
+---
+
+### `GET /api/auth/verify?token=...`
+
+**Beschreibung**  
+Bestätigt die E-Mail-Adresse eines Benutzers über den Verifizierungslink.
+
+**Query-Parameter:** `token` = Token aus Verifizierungslink
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "message": "Account verified successfully"
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                         |
+|------|--------------------------------------|
+| 400  | Token fehlt                          |
+| 409  | Ungültiger oder bereits verwendeter Token |
+| 500  | Serverfehler                          |
+
+---
+
+### `POST /api/auth/request-reset`
+
+**Beschreibung**  
+Sendet (simuliert) einen Passwort-Reset-Link per Konsole.
+
+**Body (JSON)**
+
+```json
+{
+  "email": "max@example.com"
+}
+```
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "message": "Reset link sent (simuliert)",
+  "data": {
+    "token": "abc123..."
+  }
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                  |
+|------|-------------------------------|
+| 400  | Ungültige oder fehlende Email |
+| 403  | Account nicht validiert       |
+| 404  | Nutzer nicht gefunden         |
+| 500  | Serverfehler                  |
+
+---
+
+### `POST /api/auth/reset?token=...`
+
+**Beschreibung**  
+Setzt das Passwort mit einem gültigen Reset-Token zurück.
+
+**Query-Parameter:** `token` = gültiger Reset-Token
+
+**Body (JSON)**
+
+```json
+{
+  "newPassword": "Neues123!"
+}
+```
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "message": "Password reset successful"
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                        |
+|------|-------------------------------------|
+| 400  | Token fehlt oder Passwort unsicher  |
+| 409  | Token ungültig oder abgelaufen      |
+| 500  | Serverfehler beim Zurücksetzen      |
+
+---
+
+### `POST /api/auth/resend-verification`
+
+**Beschreibung**  
+Sendet einen neuen Verifizierungslink für nicht validierte Benutzer.
+
+**Body (JSON)**
+
+```json
+{
+  "email": "max@example.com"
+}
+```
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "message": "Verification link sent again",
+  "data": {
+    "token": "abc123..."
+  }
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                        |
+|------|-------------------------------------|
+| 400  | Ungültige Email                     |
+| 404  | Nutzer nicht gefunden               |
+| 409  | Nutzer ist bereits verifiziert      |
+| 500  | Serverfehler beim Senden            |
+
+---
+
+## 🧠 Technical Note: No Express – Custom Middleware & Routing
 
 This backend does not use Express or any framework.  
-Request handling is done manually using the native Node.js `http` module.
+Instead, it relies entirely on Node.js's native `http` module and a custom middleware architecture using a central `router.js`.
+
+### 🛣️ Routing
+
+All routes are defined using regular expressions in a central routing list inside `router.js`. URL parameters are extracted manually:
 
 ```js
 const url = new URL(req.url, `http://${req.headers.host}`);
-url.searchParams.get('minPrice');
+req.query = url.searchParams;
+req.params = url.pathname.match(/^\/api\/products\/(\d+)$/)?.slice(1) || [];
 ```
 
-Body parsing is handled manually:
+### 📦 Body Parsing
+
+The body is parsed manually without helper libraries. Example:
 
 ```js
 let body = '';
-req.on('data', chunk => (body += chunk));
+let bodySize = 0;
+const MAX_BODY_SIZE = 1e6;
+
+req.on('data', chunk => {
+  bodySize += chunk.length;
+  if (bodySize > MAX_BODY_SIZE) {
+    // Payload too large
+  }
+  body += chunk;
+});
+
 req.on('end', () => {
   const data = JSON.parse(body);
 });
 ```
 
+### 🔐 Authentication & Authorization
+
+- Authentication is handled via JWT stored in cookies using the `withAuth.js` middleware.
+- Authorization (e.g., role checks or ownership) is enforced with composable middlewares like `requireRole`, `requireOwnership`, and `requireValidatedUser`.
+- Middleware composition is managed via wrapper functions like `and()` and `or()` from `combine.js`.
+
+Example:
+
+```js
+handler: withAuth(
+  or(
+    and(requireRole(1), requireValidatedUser),
+    and(requireOwnership(...), requireValidatedUser)
+  )(actualHandler)
+)
+```
+
+### ✅ Objective
+
+- Full control over the request lifecycle
+- Zero overhead from external frameworks
+- Ideal for educational projects or full transparency
 ---
 
 ## 📊 Exampel Data Flow Diagram
