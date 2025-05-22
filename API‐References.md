@@ -18,16 +18,16 @@ The backend is a lightweight **Node.js server without Express**, meaning all rou
 | POST    | `/api/auth/resend-verification`           | Bestätigungslink erneut senden        | ❌                |
 | GET     | `/api/products`                           | Alle Produkte abrufen                 | ❌                |
 | GET     | `/api/products/:id`                       | Einzelnes Produkt abrufen             | ❌                |
-| PUT     | `/api/products/:id`                       | Produkt bearbeiten (Seller/Admin)     | ✅                |
-| DELETE  | `/api/products/:id`                       | Produkt löschen (Seller/Admin)        | ✅                |
-| POST    | `/api/products/:id/images`                | Bild zum Produkt hinzufügen           | ✅                |
-| PUT     | `/api/products/images/:imageId`           | Produktbild bearbeiten                | ✅                |
-| DELETE  | `/api/products/images/:imageId`           | Produktbild löschen                   | ✅                |
+| PUT     | `/api/products/:id`                       | Produkt bearbeiten                    | ✅ (Seller/Admin) |
+| DELETE  | `/api/products/:id`                       | Produkt löschen                       | ✅ (Owner/Admin)  |
+| POST    | `/api/products/:id/images`                | Bild zum Produkt hinzufügen           | ✅ (Owner/Admin)  |
+| PUT     | `/api/products/images/:imageId`           | Produktbild bearbeiten                | ✅ (Owner/Admin)  |
+| DELETE  | `/api/products/images/:imageId`           | Produktbild löschen                   | ✅ (Owner/Admin)  |
 | GET     | `/api/users/:id`                          | Benutzerinfo abrufen                  | ✅ (Owner/Admin)  |
 | PUT     | `/api/users/:id`                          | Benutzerinfo bearbeiten               | ✅ (Owner/Admin)  |
 | PUT     | `/api/admin/users/:id`                    | Benutzerinfo bearbeiten (Admin)       | ✅ (Admin)        |
 | DELETE  | `/api/users/:id`                          | Benutzer löschen                      | ✅ (Owner/Admin)  |
-| GET     | `/api/users`                              | Alle Benutzer abrufen (Admin)         | ✅ (Admin)        |
+| GET     | `/api/users`                              | Alle Benutzer abrufen                 | ✅ (Admin)        |
 
 ---
 
