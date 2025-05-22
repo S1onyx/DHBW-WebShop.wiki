@@ -49,6 +49,266 @@ The API runs locally at `http://localhost:3000/`.
 
 ---
 
+### `GET /api/products`
+
+**Beschreibung**  
+Gibt eine Liste aller Produkte zurück. Optional kann gefiltert und sortiert werden.
+
+**Query Parameters (optional):**
+
+| Parameter  | Beschreibung                        | Optionen / Beispiel           |
+|------------|--------------------------------------|-------------------------------|
+| `minPrice` | Minimaler Preis                      | `minPrice=10`                 |
+| `maxPrice` | Maximaler Preis                      | `maxPrice=100`                |
+| `name`     | Filter nach Produkt- oder Kategoriename | `name=pixel`              |
+| `inStock`  | Nur Produkte mit Lagerbestand        | `inStock=true`                |
+| `sort`     | Sortierfeld                          | `price`, `name`               |
+| `order`    | Sortierrichtung                      | `asc`, `desc`                 |
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "product_name": "Pixel Art #1",
+      "category_name": "Kunst",
+      "price": 25.00,
+      "image_url": "/uploads/products/abc.png"
+    }
+  ]
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                 |
+|------|------------------------------|
+| 500  | Serverfehler beim Abruf      |
+
+---
+
+### `GET /api/products/:id`
+
+**Beschreibung**  
+Gibt alle Details eines bestimmten Produkts zurück (inkl. Bilder und Bewertungen).
+
+**Pfadparameter:**
+
+| Parameter | Beschreibung            | Beispiel |
+|-----------|-------------------------|----------|
+| `:id`     | Produkt-ID              | `2`      |
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "data": {
+    "name": "Pixel Art #1",
+    "seller_name": "maxmuster",
+    "description": "Limitierte Pixelkunst",
+    "stock": 5,
+    "price": 25.00,
+    "averageRating": 4.5,
+    "images": [{ "url": "/uploads/products/abc.png" }],
+    "reviews": [
+      {
+        "rating": 5,
+        "comment": "Tolle Qualität!",
+        "name": "kunde1"
+      }
+    ]
+  }
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung             |
+|------|--------------------------|
+| 404  | Produkt nicht gefunden   |
+| 500  | Serverfehler             |
+
+---
+
+### `PUT /api/products/:id`
+
+**Beschreibung**  
+Aktualisiert Felder eines Produkts (nur `name`, `description`, `price`, `stock` erlaubt).
+
+**Pfadparameter:** `:id` = Produkt-ID
+
+**Body (JSON)**
+
+```json
+{
+  "name": "Neuer Titel",
+  "price": 199.99
+}
+```
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "message": "Product updated successfully.",
+  "updatedFields": ["name", "price"],
+  "ignoredFields": []
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                              |
+|------|-------------------------------------------|
+| 400  | Kein gültiges Feld / Preis < 0            |
+| 404  | Produkt nicht gefunden                    |
+| 500  | Serverfehler                              |
+
+---
+
+### `DELETE /api/products/:id`
+
+**Beschreibung**  
+Löscht ein Produkt anhand seiner ID.
+
+**Pfadparameter:** `:id` = Produkt-ID
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "deletedId": 2
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung             |
+|------|--------------------------|
+| 404  | Produkt nicht gefunden   |
+| 500  | Serverfehler             |
+
+---
+
+### `POST /api/products/:id/images`
+
+**Beschreibung**  
+Lädt ein neues Bild zu einem Produkt hoch (JPEG oder PNG). Optional: `alt_text`, `is_primary`.
+
+**Pfadparameter:** `:id` = Produkt-ID
+
+**Body (Multipart Form)**
+
+| Feld        | Beschreibung                  | Beispiel                |
+|-------------|-------------------------------|-------------------------|
+| `image`     | Bilddatei (JPEG/PNG)          | Datei hochladen         |
+| `alt_text`  | Alternativtext (optional)     | `"Pixelkunst"`          |
+| `is_primary`| Ob das Hauptbild gesetzt wird | `true` / `false`        |
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": 1,
+    "product_id": 2,
+    "url": "/uploads/products/123.png",
+    "alt_text": "Pixelkunst",
+    "is_primary": true
+  }
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                     |
+|------|----------------------------------|
+| 400  | Kein Bild / falscher Typ         |
+| 404  | Produkt nicht gefunden           |
+| 500  | Serverfehler beim Upload         |
+
+---
+
+### `PUT /api/products/images/:id`
+
+**Beschreibung**  
+Aktualisiert Metadaten eines Bildes (z. B. `alt_text` oder `is_primary`).
+
+**Pfadparameter:** `:id` = Bild-ID
+
+**Body (JSON)**
+
+```json
+{
+  "alt_text": "Detailansicht",
+  "is_primary": true
+}
+```
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "message": "Image updated",
+  "data": {
+    "id": 4,
+    "alt_text": "Detailansicht",
+    "is_primary": true
+  }
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                |
+|------|-----------------------------|
+| 400  | Kein gültiges Feld          |
+| 404  | Bild nicht gefunden         |
+| 500  | Serverfehler                |
+
+---
+
+### `DELETE /api/products/images/:id`
+
+**Beschreibung**  
+Löscht ein Bild zu einem Produkt. Setzt ggf. automatisch ein anderes Bild als `is_primary`.
+
+**Pfadparameter:** `:id` = Bild-ID
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "deletedId": 4
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung         |
+|------|----------------------|
+| 404  | Bild nicht gefunden  |
+| 500  | Serverfehler         |
+
+---
+
+## 👤 User APIs
+
+---
+
+# 🔐 Auth APIs
+
+---
+
 
 
 ## 🧠 Technical Note: No Express
