@@ -305,6 +305,207 @@ Löscht ein Bild zu einem Produkt. Setzt ggf. automatisch ein anderes Bild als `
 
 ---
 
+### `GET /api/users/:id`
+
+**Beschreibung**  
+Gibt Basisinformationen eines bestimmten Benutzers zurück.
+
+**Pfadparameter:**
+
+| Parameter | Beschreibung  | Beispiel |
+|-----------|---------------|----------|
+| `:id`     | Benutzer-ID   | `42`     |
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "data": {
+    "first_name": "Max",
+    "last_name": "Muster",
+    "username": "maxmuster",
+    "email": "max@example.com",
+    "street": "Hauptstr",
+    "house_number": "1",
+    "postal_code": "70173",
+    "city": "Stuttgart",
+    "country": "Deutschland",
+    "role": "Customer",
+    "status": "validated"
+  }
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung            |
+|------|-------------------------|
+| 401  | Nicht authentifiziert  |
+| 403  | Zugriff verweigert     |
+| 404  | Benutzer nicht gefunden |
+| 500  | Serverfehler            |
+
+---
+
+### `PUT /api/users/:id`
+
+**Beschreibung**  
+Aktualisiert Adresse und persönliche Felder eines Benutzers (nur bestimmte Felder erlaubt).
+
+**Pfadparameter:** `:id` = Benutzer-ID
+
+**Body (JSON)**
+
+```json
+{
+  "first_name": "Max",
+  "last_name": "Muster",
+  "street": "Hauptstr",
+  "house_number": "12",
+  "postal_code": "12345",
+  "city": "Musterstadt",
+  "country": "Deutschland"
+}
+```
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "message": "User updated",
+  "updatedFields": ["first_name", "last_name", "city"],
+  "ignoredFields": []
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                       |
+|------|------------------------------------|
+| 400  | Kein gültiges Feld oder leerer Wert |
+| 403  | Kein Zugriff                       |
+| 404  | Benutzer nicht gefunden           |
+| 500  | Serverfehler                      |
+
+---
+
+### `PUT /api/admin/users/:id`
+
+**Beschreibung**  
+Aktualisiert alle Benutzerdaten als Admin (inkl. Passwort und Rolle). Nur Admins erlaubt.
+
+**Pfadparameter:** `:id` = Benutzer-ID
+
+**Body (JSON)**
+
+```json
+{
+  "first_name": "Admin",
+  "last_name": "Editiert",
+  "username": "adminuser",
+  "email": "admin@example.com",
+  "password": "NeuesAdminPasswort123!",
+  "role_id": 1,
+  "status_id": 1,
+  "street": "Adminweg",
+  "house_number": "99",
+  "postal_code": "99999",
+  "city": "Adminstadt",
+  "country": "Adminland"
+}
+```
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "message": "User updated",
+  "updatedFields": ["email", "role_id"],
+  "ignoredFields": ["created_at", "reset_token"]
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                   |
+|------|--------------------------------|
+| 400  | Kein gültiges Feld             |
+| 403  | Kein Zugriff (nur Admin)       |
+| 404  | Benutzer nicht gefunden        |
+| 500  | Fehler beim Hashen / Update    |
+
+---
+
+### `DELETE /api/users/:id`
+
+**Beschreibung**  
+Löscht einen Benutzer anhand seiner ID.
+
+**Pfadparameter:** `:id` = Benutzer-ID
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "message": "User deleted",
+  "data": {
+    "deletedId": 99
+  }
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung              |
+|------|---------------------------|
+| 403  | Kein Zugriff              |
+| 404  | Benutzer nicht gefunden   |
+| 500  | Fehler beim Löschen       |
+
+---
+
+### `GET /api/users`
+
+**Beschreibung**  
+Gibt eine Liste aller Benutzer zurück. Nur für Admins sichtbar.
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "first_name": "Max",
+      "last_name": "Muster",
+      "username": "maxmuster",
+      "email": "max@example.com",
+      "street": "Hauptstr",
+      "house_number": "1",
+      "postal_code": "70173",
+      "city": "Stuttgart",
+      "country": "Deutschland",
+      "role": "Customer"
+    }
+  ]
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung         |
+|------|----------------------|
+| 401  | Nicht authentifiziert |
+| 403  | Kein Zugriff         |
+| 500  | Serverfehler         |
+
+---
+
 # 🔐 Auth APIs
 
 ---
