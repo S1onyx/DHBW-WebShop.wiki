@@ -45,124 +45,135 @@ The API runs locally at `http://localhost:3000/`.
 
 ---
 
-## 📦 Product API (`/api/products`)
+## 📦 Product APIs
+
+---
 
 ### `GET /api/products`
 
-**Description:** Returns a list of all products.  
-**Query parameters (optional):**
+**Description:**  
+Returns a list of all products. Optional filters and sorting can be applied.
 
-| Parameter  | Description                         | Example          |
-|------------|-------------------------------------|------------------|
-| `minPrice` | Minimum price                       | `minPrice=10`    |
-| `maxPrice` | Maximum price                       | `maxPrice=100`   |
-| `name`     | Filter by name (LIKE)               | `name=pixel`     |
-| `inStock`  | Only products in stock              | `inStock=true`   |
-| `sort`     | Sort field (`price`, `name`)        | `sort=price`     |
-| `order`    | Sort direction (`asc` or `desc`)    | `order=asc`      |
+**Query Parameters (optional):**
 
-**Example response:**
+| Parameter  | Description                         | Options / Example         |
+|------------|-------------------------------------|---------------------------|
+| `minPrice` | Minimum price                       | `minPrice=10`             |
+| `maxPrice` | Maximum price                       | `maxPrice=100`            |
+| `name`     | Filter by product or category name  | `name=pixel`              |
+| `inStock`  | Only return products in stock       | `inStock=true`            |
+| `sort`     | Sort field                          | `price`, `name`           |
+| `order`    | Sort direction                      | `asc`, `desc`             |
 
+**Example Response:**
 ```json
-[
-  {
-    "id": 1,
-    "product_name": "PixelNFT #1",
-    "category_name": "Animals",
-    "price": 129.99,
-    "image_url": "/img/pixel1.png"
-  }
-]
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "product_name": "PixelNFT #1",
+      "category_name": "Animals",
+      "price": 129.99,
+      "image_url": "/img/pixel1.png"
+    }
+  ]
+}
 ```
+
+**Error Handling:**
+- Server error → 500
 
 ---
 
 ### `GET /api/products/:id`
 
-**Description:** Returns details for a single product.
+**Description:**  
+Returns full details for a product.
 
-**Example response:**
-
+**Example Response:**
 ```json
 {
-  "name": "PixelNFT #1",
-  "seller_name": "simon",
-  "description": "...",
-  "price": 100.0,
-  "stock": 8,
-  "averageRating": 4.5,
-  "images": [{ "url": "/img/pixel1.png" }],
-  "reviews": [
-    { "rating": 4.5, "comment": "Cool!", "name": "tester" }
-  ]
+  "success": true,
+  "data": {
+    "name": "PixelNFT #1",
+    "seller_name": "simon",
+    "description": "...",
+    "price": 100.0,
+    "stock": 8,
+    "averageRating": 4.5,
+    "images": [{ "url": "/img/pixel1.png" }],
+    "reviews": [
+      { "rating": 4.5, "comment": "Cool!", "name": "tester" }
+    ]
+  }
 }
 ```
+
+**Error Handling:**
+- Product not found → 404
+- Server error → 500
 
 ---
 
 ### `PUT /api/products/:id`
 
-**Description:** Updates a product.  
-**Request body (`application/json`)**
+**Description:**  
+Update a product’s data. Only certain fields are allowed.
 
-Only these fields are allowed: `name`, `description`, `price`, `stock`
+**Allowed Fields in JSON Body:**  
+- `name` (string)
+- `description` (string)
+- `price` (number, ≥ 0)
+- `stock` (integer, ≥ 0)
 
-You can put in the body at least 1 up to 4 of the fields
-
-**Example Body (full):**
-
+**Example Request Body:**
 ```json
 {
   "name": "New Product Name",
-  "desciption": "littel product description"
+  "description": "Short description",
   "price": 99.99,
   "stock": 12
 }
 ```
 
-**Error cases:**
+**Example Success Response:**
+```json
+{
+  "success": true,
+  "message": "Product updated successfully.",
+  "updatedFields": ["name", "price"],
+  "ignoredFields": ["unexpectedField"]
+}
+```
+
+**Error Handling:**
 - Empty body → 400
 - Invalid JSON → 400
-- Price or stock < 0 → 400
+- All fields invalid → 400
+- `price` or `stock` < 0 → 400
 - Product not found → 404
+- Server error → 500
 
 ---
 
 ### `DELETE /api/products/:id`
 
-**Description:** Deletes a product by its ID.
+**Description:**  
+Deletes a product by its ID.
 
-**Response:**
-
-```json
-{ "deletedId": 6 }
-```
-
----
-
-## 👤 User API (`/api/users/:id`)
-
-### `GET /api/users/:id`
-
-**Description:** Returns the basic information of a user.
-
-**Response:**
-
+**Example Response:**
 ```json
 {
-  "first_name": "Alisha",
-  "last_name": "Daniels",
-  "username": "user1",
-  "email": "user1@example.com",
-  "street": "Mcdowell Harbor",
-  "house_number": "3",
-  "postal_code": "05783",
-  "city": "Michellefurt",
-  "country": "Nigeria",
-  "role": "Customer",
-  "status": "validated"
+  "success": true,
+  "deletedId": 1
 }
 ```
+
+**Error Handling:**
+- Invalid ID (non-numeric) → 400
+- Product not found → 404
+- Server error → 500
 
 ---
 
