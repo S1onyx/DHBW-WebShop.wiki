@@ -41,7 +41,7 @@ To run them:
    `test/bruno/...`
 3. Run the tests
 
-> The API runs locally at `http://localhost:3000/`.
+The API runs locally at `http://localhost:3000/`.
 
 ---
 
