@@ -156,20 +156,6 @@ sequenceDiagram
     Server-->>Client: Set-Cookie: accessToken expired
 ```
 
----
-
-## 🛡️ Access Control Matrix
-
-| Route                            | Auth | Verified | Owner/Admin | Role Check |
-|----------------------------------|------|----------|-------------|------------|
-| `/api/products` (GET)           | No   | No       | No          | -          |
-| `/api/products/:id` (PUT)       | Yes  | Yes      | Yes         | ✔          |
-| `/api/users/:id` (PUT)          | Yes  | Yes      | Yes         | ✔          |
-| `/api/admin/users/:id` (PUT)    | Yes  | Yes      | No          | Admin only |
-| `/api/products/:id/images` (POST) | Yes| Yes      | Yes         | ✔          |
-
----
-
 ## 🧪 Example cURL
 
 ```bash
