@@ -177,6 +177,218 @@ Deletes a product by its ID.
 
 ---
 
+## `POST /api/auth/register`
+
+### Beschreibung
+Registriert einen neuen Benutzer. Sendet einen Verifizierungslink per Konsole.
+
+### Body (JSON)
+
+```json
+{
+  "first_name": "Max",
+  "last_name": "Muster",
+  "username": "maxmuster",
+  "email": "max@example.com",
+  "password": "Passwort123!",
+  "street": "Straße",
+  "house_number": "12",
+  "postal_code": "12345",
+  "city": "Musterstadt",
+  "country": "Deutschland"
+}
+```
+
+### Erfolgreiche Antwort
+
+```json
+{
+  "success": true,
+  "message": "User registered. Please verify your email.",
+  "data": { "verificationToken": "abc123..." }
+}
+```
+
+### Fehlerfälle
+
+| Code | Beschreibung                        |
+|------|-------------------------------------|
+| 400  | Ungültiges Format, Felder fehlen    |
+| 400  | Unsicheres Passwort oder Email      |
+| 500  | Datenbankfehler                     |
+
+---
+
+## `POST /api/auth/login`
+
+### Beschreibung
+Meldet den Benutzer mit E-Mail oder Username + Passwort an. Setzt HttpOnly-Cookie.
+
+### Body (JSON)
+
+```json
+{
+  "email": "max@example.com",
+  "password": "Passwort123!"
+}
+```
+
+### Erfolgreiche Antwort
+
+```json
+{
+  "success": true,
+  "message": "Login successful",
+  "data": {
+    "id": 1,
+    "username": "maxmuster",
+    "role_id": 3
+  }
+}
+```
+
+### Fehlerfälle
+
+| Code | Beschreibung                          |
+|------|---------------------------------------|
+| 400  | Body fehlt oder JSON ungültig         |
+| 401  | Falsche Zugangsdaten                  |
+| 403  | Account nicht validiert               |
+| 500  | Serverfehler bei Verarbeitung         |
+
+---
+
+## `POST /api/auth/logout`
+
+### Beschreibung
+Löscht den Access-Token-Cookie.
+
+### Erfolgreiche Antwort
+
+```json
+{
+  "success": true,
+  "message": "Logged out"
+}
+```
+
+---
+
+## `GET /api/auth/verify?token=...`
+
+### Beschreibung
+Verifiziert den Account über Token.
+
+### Erfolgreiche Antwort
+
+```json
+{
+  "success": true,
+  "message": "Account verified successfully"
+}
+```
+
+### Fehlerfälle
+
+| Code | Beschreibung                    |
+|------|---------------------------------|
+| 400  | Kein Token übergeben            |
+| 409  | Token ungültig oder bereits genutzt |
+| 500  | Serverfehler                    |
+
+---
+
+## `POST /api/auth/resend-verification`
+
+### Body (JSON)
+
+```json
+{
+  "email": "max@example.com"
+}
+```
+
+### Erfolgreiche Antwort
+
+```json
+{
+  "success": true,
+  "message": "Verification link sent again",
+  "data": { "token": "abc123..." }
+}
+```
+
+### Fehlerfälle
+
+| Code | Beschreibung                     |
+|------|----------------------------------|
+| 400  | Ungültige oder fehlende E-Mail   |
+| 404  | Benutzer nicht gefunden          |
+| 409  | Benutzer bereits validiert       |
+| 500  | Serverfehler                     |
+
+---
+
+## `POST /api/auth/request-reset`
+
+### Body (JSON)
+
+```json
+{
+  "email": "max@example.com"
+}
+```
+
+### Erfolgreiche Antwort
+
+```json
+{
+  "success": true,
+  "message": "Reset link sent (simuliert)",
+  "data": { "token": "abc123..." }
+}
+```
+
+### Fehlerfälle
+
+| Code | Beschreibung                     |
+|------|----------------------------------|
+| 400  | Ungültige E-Mail                 |
+| 403  | Account nicht validiert          |
+| 404  | Benutzer nicht gefunden          |
+| 500  | Serverfehler                     |
+
+---
+
+## `POST /api/auth/reset?token=...`
+
+### Body (JSON)
+
+```json
+{
+  "newPassword": "NeuesPasswort123!"
+}
+```
+
+### Erfolgreiche Antwort
+
+```json
+{
+  "success": true,
+  "message": "Password reset successful"
+}
+```
+
+### Fehlerfälle
+
+| Code | Beschreibung                          |
+|------|---------------------------------------|
+| 400  | Kein Token, leeres oder unsicheres Passwort |
+| 409  | Token ungültig oder abgelaufen        |
+| 500  | Serverfehler                          |
+
+---
+
 ## 🧠 Technical Note: No Express
 
 This backend does not use Express or any framework.  
@@ -199,7 +411,7 @@ req.on('end', () => {
 
 ---
 
-## 📊 Exempel Data Flow Diagram
+## 📊 Exampel Data Flow Diagram
 
 ```mermaid
 graph TD
