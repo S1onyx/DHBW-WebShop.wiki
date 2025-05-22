@@ -79,6 +79,8 @@ Backend reads environment variables from `.env`:
 ```env
 DATABASE_URL=postgres://postgres:postgres@db:5432/webshop
 PORT=3000
+JWT_ACCESS_SECRET=mySuperSecretAccessKey
+JWT_ACCESS_EXPIRATION=60
 ```
 
 In Docker, they are defined directly in `docker-compose.yml`.
