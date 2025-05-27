@@ -751,6 +751,199 @@ Sendet einen neuen Verifizierungslink für nicht validierte Benutzer.
 
 ---
 
+### `GET /api/carts`
+
+**Beschreibung**  
+Gibt den aktuellen Warenkorb des eingeloggten Benutzers zurück.
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "cartDetails": {
+    "id": 1,
+    "customer_name": "Max Mustermann"
+  },
+  "items": [
+    {
+      "id": 10,
+      "product_id": 5,
+      "name": "Produkt A",
+      "price": 20.5,
+      "quantity": 2
+    }
+  ],
+  "totalPrice": 41.0
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                      |
+|------|-----------------------------------|
+| 401  | Nicht authentifiziert             |
+| 403  | Benutzer nicht validiert          |
+| 404  | Kein Warenkorb für diesen Nutzer  |
+| 500  | Serverfehler                      |
+
+---
+
+### `POST /api/carts`
+
+**Beschreibung**  
+Erstellt einen neuen Warenkorb für den eingeloggten Benutzer.
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "message": "Cart created successfully",
+  "cartId": 1
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                      |
+|------|-----------------------------------|
+| 401  | Nicht authentifiziert             |
+| 403  | Benutzer nicht validiert          |
+| 404  | Benutzer nicht gefunden           |
+| 409  | Warenkorb existiert bereits       |
+| 500  | Serverfehler                      |
+
+---
+
+### `DELETE /api/carts`
+
+**Beschreibung**  
+Löscht den aktuellen Warenkorb samt aller Artikel.
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "message": "Cart deleted successfully"
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                      |
+|------|-----------------------------------|
+| 401  | Nicht authentifiziert             |
+| 403  | Benutzer nicht validiert          |
+| 404  | Warenkorb nicht gefunden          |
+| 500  | Serverfehler                      |
+
+---
+
+### `POST /api/carts/items`
+
+**Beschreibung**  
+Fügt ein Produkt zum Warenkorb hinzu (oder erhöht die Menge).
+
+**Request Body**
+
+```json
+{
+  "productId": 5,
+  "quantity": 2
+}
+```
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "message": "Item added to cart successfully",
+  "itemId": 12,
+  "newQuantity": 2
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                      |
+|------|-----------------------------------|
+| 400  | Ungültiger Body / fehlende Daten  |
+| 401  | Nicht authentifiziert             |
+| 403  | Benutzer nicht validiert          |
+| 404  | Warenkorb oder Produkt nicht gefunden |
+| 500  | Serverfehler                      |
+
+---
+
+### `PUT /api/carts/items`
+
+**Beschreibung**  
+Ändert die Menge eines Produkts im Warenkorb.
+
+**Request Body**
+
+```json
+{
+  "itemId": 12,
+  "quantity": 5
+}
+```
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "message": "Quantity updated successfully",
+  "itemId": 12,
+  "newQuantity": 5
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                      |
+|------|-----------------------------------|
+| 400  | Ungültiger Body / Menge ≤ 0       |
+| 401  | Nicht authentifiziert             |
+| 403  | Benutzer nicht validiert          |
+| 404  | Artikel nicht gefunden            |
+| 500  | Serverfehler                      |
+
+---
+
+### `DELETE /api/carts/items`
+
+**Beschreibung**  
+Entfernt ein Produkt vollständig aus dem Warenkorb.
+
+**Request Body**
+
+```json
+{
+  "itemId": 12
+}
+```
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "message": "Item deleted successfully",
+  "itemId": 12
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                      |
+|------|-----------------------------------|
+| 400  | Ungültiger Body                   |
+| 401  | Nicht authentifiziert             |
+| 403  | Benutzer nicht validiert          |
+| 404  | Artikel nicht gefunden            |
+| 500  | Serverfehler                      |
+
+---
+
 ## 🧠 Technical Note: No Express – Custom Middleware & Routing
 
 This backend does not use Express or any framework.  
