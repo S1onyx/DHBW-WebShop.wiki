@@ -751,6 +751,10 @@ Sendet einen neuen Verifizierungslink für nicht validierte Benutzer.
 
 ---
 
+## 🛒 Cart APIs
+
+---
+
 ### `GET /api/carts`
 
 **Beschreibung**  
