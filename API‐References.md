@@ -9,25 +9,31 @@ The backend is a lightweight **Node.js server without Express**, meaning all rou
 
 | Methode | Pfad                                      | Beschreibung                          | Authentifizierung |
 |---------|-------------------------------------------|---------------------------------------|-------------------|
-| POST    | `/api/auth/login`                         | Login mit E-Mail/Benutzername & Passwort | ❌                |
-| POST    | `/api/auth/logout`                        | Logout durch Löschen des Tokens       | ✅                |
-| POST    | `/api/auth/register`                      | Neues Benutzerkonto registrieren      | ❌                |
-| GET     | `/api/auth/verify?token=...`              | Konto durch Token verifizieren        | ❌                |
-| POST    | `/api/auth/request-reset`                 | Passwort-Zurücksetzen anfordern       | ❌                |
-| POST    | `/api/auth/reset?token=...`               | Passwort mit Token ändern             | ❌                |
-| POST    | `/api/auth/resend-verification`           | Bestätigungslink erneut senden        | ❌                |
-| GET     | `/api/products`                           | Alle Produkte abrufen                 | ❌                |
-| GET     | `/api/products/:id`                       | Einzelnes Produkt abrufen             | ❌                |
-| PUT     | `/api/products/:id`                       | Produkt bearbeiten                    | ✅ (Seller/Admin) |
-| DELETE  | `/api/products/:id`                       | Produkt löschen                       | ✅ (Owner/Admin)  |
-| POST    | `/api/products/:id/images`                | Bild zum Produkt hinzufügen           | ✅ (Owner/Admin)  |
-| PUT     | `/api/products/images/:imageId`           | Produktbild bearbeiten                | ✅ (Owner/Admin)  |
-| DELETE  | `/api/products/images/:imageId`           | Produktbild löschen                   | ✅ (Owner/Admin)  |
-| GET     | `/api/users/:id`                          | Benutzerinfo abrufen                  | ✅ (Owner/Admin)  |
-| PUT     | `/api/users/:id`                          | Benutzerinfo bearbeiten               | ✅ (Owner/Admin)  |
-| PUT     | `/api/admin/users/:id`                    | Benutzerinfo bearbeiten (Admin)       | ✅ (Admin)        |
-| DELETE  | `/api/users/:id`                          | Benutzer löschen                      | ✅ (Owner/Admin)  |
-| GET     | `/api/users`                              | Alle Benutzer abrufen                 | ✅ (Admin)        |
+| POST    | /api/auth/login                           | Login mit E-Mail/Benutzername & Passwort | ❌                |
+| POST    | /api/auth/logout                          | Logout durch Löschen des Tokens       | ✅                |
+| POST    | /api/auth/register                        | Neues Benutzerkonto registrieren      | ❌                |
+| GET     | /api/auth/verify?token=...                | Konto durch Token verifizieren        | ❌                |
+| POST    | /api/auth/request-reset                   | Passwort-Zurücksetzen anfordern       | ❌                |
+| POST    | /api/auth/reset?token=...                 | Passwort mit Token ändern             | ❌                |
+| POST    | /api/auth/resend-verification             | Bestätigungslink erneut senden        | ❌                |
+| GET     | /api/products                             | Alle Produkte abrufen                 | ❌                |
+| GET     | /api/products/:id                         | Einzelnes Produkt abrufen             | ❌                |
+| PUT     | /api/products/:id                         | Produkt bearbeiten                    | ✅ (Seller/Admin) |
+| DELETE  | /api/products/:id                         | Produkt löschen                       | ✅ (Owner/Admin)  |
+| POST    | /api/products/:id/images                  | Bild zum Produkt hinzufügen           | ✅ (Owner/Admin)  |
+| PUT     | /api/products/images/:imageId             | Produktbild bearbeiten                | ✅ (Owner/Admin)  |
+| DELETE  | /api/products/images/:imageId             | Produktbild löschen                   | ✅ (Owner/Admin)  |
+| GET     | /api/users/:id                            | Benutzerinfo abrufen                  | ✅ (Owner/Admin)  |
+| PUT     | /api/users/:id                            | Benutzerinfo bearbeiten               | ✅ (Owner/Admin)  |
+| PUT     | /api/admin/users/:id                      | Benutzerinfo bearbeiten (Admin)       | ✅ (Admin)        |
+| DELETE  | /api/users/:id                            | Benutzer löschen                      | ✅ (Owner/Admin)  |
+| GET     | /api/users                                 | Alle Benutzer abrufen                 | ✅ (Admin)        |
+| GET     | /api/carts                                | Aktuellen Warenkorb anzeigen          | ✅ (Customer)     |
+| POST    | /api/carts                                | Neuen Warenkorb erstellen             | ✅ (Customer)     |
+| DELETE  | /api/carts                                | Warenkorb löschen                     | ✅ (Customer)     |
+| POST    | /api/carts/items                          | Produkt zum Warenkorb hinzufügen      | ✅ (Customer)     |
+| PUT     | /api/carts/items                          | Produktmenge im Warenkorb ändern      | ✅ (Customer)     |
+| DELETE  | /api/carts/items                          | Produkt aus Warenkorb entfernen       | ✅ (Customer)     |
 
 ---
 
