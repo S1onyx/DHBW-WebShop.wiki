@@ -1011,6 +1011,164 @@ Entfernt ein Produkt vollständig aus dem Warenkorb.
 
 ---
 
+🗣️ Review APIs
+
+---
+
+### `GET /api/products/:id/reviews`
+
+**Beschreibung**  
+Gibt alle Bewertungen zu einem bestimmten Produkt zurück. Wenn das Produkt nicht existiert, wird ein Fehler zurückgegeben. Wenn es existiert, aber noch keine Bewertungen hat, ist `data: []` enthalten und ein Hinweis, dass keine Reviews vorhanden sind.
+
+**Pfadparameter:**
+
+| Parameter | Beschreibung               | Beispiel |
+|-----------|----------------------------|----------|
+| `id`      | ID des Produkts            | `42`     |
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 3,
+      "customer_id": 7,
+      "product_id": 42,
+      "rating": 4.5,
+      "comment": "Sehr schönes Produkt",
+      "created_at": "2025-05-25T13:00:00Z"
+    }
+  ]
+}
+```
+
+**Fehlerfälle**
+
+| Code | Fehler                       | Beschreibung                              |
+|------|------------------------------|-------------------------------------------|
+| 404  | Product not found            | Produkt mit angegebener ID existiert nicht |
+| 200  | success: true, data: []      | Produkt hat noch keine Reviews             |
+
+---
+
+### `POST /api/products/:id/reviews`
+
+**Beschreibung**  
+Fügt eine Bewertung für ein Produkt hinzu. Nur eingeloggte Nutzer können eine Bewertung schreiben. Ein Nutzer darf ein Produkt nur einmal bewerten.
+
+**Pfadparameter:**
+
+| Parameter | Beschreibung               | Beispiel |
+|-----------|----------------------------|----------|
+| `id`      | ID des Produkts            | `42`     |
+
+**Request-Body:**
+
+| Feld     | Typ     | Beschreibung               |
+|----------|---------|----------------------------|
+| `rating` | float   | Bewertung (0–5 in 0.5er-Schritten) |
+| `comment`| string  | Kommentar (erforderlich)    |
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": 5,
+    "customer_id": 3,
+    "product_id": 42,
+    "rating": 4.0,
+    "comment": "Solide",
+    "created_at": "2025-05-27T12:00:00Z"
+  }
+}
+```
+
+**Fehlerfälle**
+
+| Code | Fehler                     | Beschreibung                                  |
+|------|----------------------------|-----------------------------------------------|
+| 400  | Invalid rating             | Bewertung liegt außerhalb 0–5 oder kein 0.5er |
+| 400  | Missing comment            | Kommentar ist erforderlich                    |
+| 404  | Product not found          | Produkt existiert nicht                       |
+| 409  | Review already exists      | Nutzer hat dieses Produkt bereits bewertet    |
+
+---
+
+### `PUT /api/reviews/:id`
+
+**Beschreibung**  
+Ermöglicht dem Ersteller oder einem Admin, eine Bewertung zu ändern (`rating`, `comment`). Nur diese Felder sind erlaubt.
+
+**Pfadparameter:**
+
+| Parameter | Beschreibung        | Beispiel |
+|-----------|---------------------|----------|
+| `id`      | ID der Bewertung    | `5`      |
+
+**Request-Body:**
+
+| Feld     | Typ     | Beschreibung                         |
+|----------|---------|--------------------------------------|
+| `rating` | float   | Neue Bewertung (optional)            |
+| `comment`| string  | Neuer Kommentar (optional)           |
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": 5,
+    "rating": 5,
+    "comment": "Super!",
+    "updated_at": "2025-05-27T13:00:00Z"
+  }
+}
+```
+
+**Fehlerfälle**
+
+| Code | Fehler               | Beschreibung                                |
+|------|----------------------|---------------------------------------------|
+| 400  | Invalid rating       | Bewertung liegt außerhalb gültiger Werte    |
+| 403  | Not authorized       | Nicht der Ersteller/Admin                   |
+| 404  | Review not found     | Bewertung mit ID nicht gefunden             |
+
+---
+
+### `DELETE /api/reviews/:id`
+
+**Beschreibung**  
+Löscht eine Bewertung. Nur erlaubt für Ersteller, Admin oder Produktbesitzer.
+
+**Pfadparameter:**
+
+| Parameter | Beschreibung        | Beispiel |
+|-----------|---------------------|----------|
+| `id`      | ID der Bewertung    | `5`      |
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "message": "Review deleted"
+}
+```
+
+**Fehlerfälle**
+
+| Code | Fehler               | Beschreibung                                |
+|------|----------------------|---------------------------------------------|
+| 403  | Not authorized       | Kein Zugriff                                |
+| 404  | Review not found     | Bewertung mit ID nicht gefunden             |
+
+---
+
 ## 🧠 Technical Note: No Express – Custom Middleware & Routing
 
 This backend does not use Express or any framework.  
