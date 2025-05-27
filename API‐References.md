@@ -12,7 +12,7 @@ The backend is a lightweight **Node.js server without Express**, meaning all rou
 | POST    | /api/auth/login                           | Login mit E-Mail/Benutzername & Passwort | ❌                |
 | POST    | /api/auth/logout                          | Logout durch Löschen des Tokens       | ✅                |
 | POST    | /api/auth/register                        | Neues Benutzerkonto registrieren      | ❌                |
-| GET     | /api/auth/verify?token=...                | Konto durch Token verifizieren        | ❌                |
+| POST    | /api/auth/verify?token=...                | Konto durch Token verifizieren        | ❌                |
 | POST    | /api/auth/request-reset                   | Passwort-Zurücksetzen anfordern       | ❌                |
 | POST    | /api/auth/reset?token=...                 | Passwort mit Token ändern             | ❌                |
 | POST    | /api/auth/resend-verification             | Bestätigungslink erneut senden        | ❌                |
