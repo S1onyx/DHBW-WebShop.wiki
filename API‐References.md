@@ -1275,71 +1275,32 @@ Nur eingeloggte Kunden können Bestellungen aufgeben.
 
 ---
 
-### `PUT /orders/:orderId`
+### `PUT /api/orders/:orderId`
 
-**Beschreibung** 
-Aktualisiert den Status einer Bestellung.
+**Beschreibung**
+Aktualisiert den Status einer Bestellung. Nur **Admins (roleId 1)** oder der **zuständige Verkäufer (roleId 2)** dürfen den Status einer Bestellung ändern. Kunden (roleId 3) haben keinen Zugriff.
 
 ---
 
-## Request
+**Pfadparameter:**
 
-- **Methode:** `PUT`
-- **Pfadparameter:**
-  - `orderId` – *number* – Die ID der zu aktualisierenden Bestellung
-- **Header:**
-  - `Authorization: Bearer <token>` – Muss entweder ein Admin oder der zugehörige Verkäufer sein
-- **Body:** `application/json`
+| Parameter | Typ | Beschreibung              | Beispiel |
+|-----------|-----|---------------------------|----------|
+| orderId   | int | Die ID der Bestellung     | 183      |
 
-```
-{
-  "status_id": 2
-}
-```
+---
 
-## Response
+**Request Body:**
 
-- **Erfolgreiche Antwort:**
+| Feld      | Typ | Beschreibung                           | Beispiel |
+|-----------|-----|----------------------------------------|----------|
+| status_id | int | Neuer Status (muss gültig sein)        | 2        |
 
-**Status:** `200 OK`
+---
 
-```
-{
-  "success": true,
-  "message": "Order status updated successfully",
-  "data": {
-    "order_id": 183,
-    "new_status_id": 2
-  }
-}
-```
+**Erfolgreiche Antwort**
 
-- **Fehlermeldungen:**
-
-| Statuscode | Fehlernachricht                                      | Beschreibung                                                 |
-|------------|------------------------------------------------------|--------------------------------------------------------------|
-| 400        | Invalid order ID                                     | Ungültige `orderId`                                          |
-| 400        | Missing or invalid status_id                         | Ungültige oder fehlende `status_id` im Body                  |
-| 400        | Invalid status_id – does not exist in order_status   | Die angegebene `status_id` existiert nicht                   |
-| 404        | Order not found                                      | Es existiert keine Bestellung mit dieser `orderId`           |
-| 413        | Payload too large                                    | Der Body überschreitet das Limit von 1MB                     |
-| 500        | Server error during status update                    | Interner Serverfehler                                        |
-
-## Beispiel
-
-### Request
-
-```
-PUT /orders/183
-Authorization: Bearer <token>
-Content-Type: application/json
-
-{
-  "status_id": 2
-}
-```
-
-### Response
+**Statuscode:** 200 OK
 
 ```
 {
@@ -1352,8 +1313,19 @@ Content-Type: application/json
 }
 ```
 
+---
 
+**Fehlerfälle**
 
+| Code | Fehler                                 | Beschreibung                                                                 |
+|------|----------------------------------------|------------------------------------------------------------------------------|
+| 400  | Invalid order ID                       | Ungültige oder fehlende orderId im Pfad                                      |
+| 400  | Invalid JSON format                    | Body konnte nicht als JSON geparst werden                                   |
+| 400  | Missing or invalid status_id           | status_id fehlt oder ist ungültig                                           |
+| 400  | Invalid status_id – does not exist     | Angegebener Status existiert nicht in der order_status-Tabelle              |
+| 404  | Order not found                        | Es existiert keine Bestellung mit der übergebenen ID                        |
+| 413  | Payload too large                      | Body ist zu groß                                                            |
+| 500  | Server error during status update      | Interner Fehler beim Aktualisieren der Bestellung    
 ---
 
 ## 🧠 Technical Note: No Express – Custom Middleware & Routing
