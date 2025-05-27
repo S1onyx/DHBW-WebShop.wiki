@@ -575,7 +575,7 @@ Gibt eine Liste aller Benutzer zurück. Nur für Admins sichtbar.
 
 ---
 
-# 🔐 Auth APIs
+## 🔐 Auth APIs
 
 ---
 
