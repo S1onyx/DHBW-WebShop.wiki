@@ -1171,93 +1171,6 @@ Löscht eine Bewertung. Nur erlaubt für Ersteller, Admin oder Produktbesitzer.
 
 ---
 
-## 🧠 Technical Note: No Express – Custom Middleware & Routing
-
-This backend does not use Express or any framework.  
-Instead, it relies entirely on Node.js's native `http` module and a custom middleware architecture using a central `router.js`.
-
-### 🛣️ Routing
-
-All routes are defined using regular expressions in a central routing list inside `router.js`. URL parameters are extracted manually:
-
-```js
-const url = new URL(req.url, `http://${req.headers.host}`);
-req.query = url.searchParams;
-req.params = url.pathname.match(/^\/api\/products\/(\d+)$/)?.slice(1) || [];
-```
-
-### 📦 Body Parsing
-
-The body is parsed manually without helper libraries. Example:
-
-```js
-let body = '';
-let bodySize = 0;
-const MAX_BODY_SIZE = 1e6;
-
-req.on('data', chunk => {
-  bodySize += chunk.length;
-  if (bodySize > MAX_BODY_SIZE) {
-    // Payload too large
-  }
-  body += chunk;
-});
-
-req.on('end', () => {
-  const data = JSON.parse(body);
-});
-```
-
-### 🔐 Authentication & Authorization
-
-- Authentication is handled via JWT stored in cookies using the `withAuth.js` middleware.
-- Authorization (e.g., role checks or ownership) is enforced with composable middlewares like `requireRole`, `requireOwnership`, and `requireValidatedUser`.
-- Middleware composition is managed via wrapper functions like `and()` and `or()` from `combine.js`.
-
-Example:
-
-```js
-handler: withAuth(
-  or(
-    and(requireRole(1), requireValidatedUser),
-    and(requireOwnership(...), requireValidatedUser)
-  )(actualHandler)
-)
-```
-
-### ✅ Objective
-
-- Full control over the request lifecycle
-- Zero overhead from external frameworks
-- Ideal for educational projects or full transparency
----
-
-## 📊 Exampel Data Flow Diagram
-
-```mermaid
-graph TD
-    A[Client Request: /api/products/:id] -->|HTTP GET| B[Node.js http server]
-    B --> C[router.js]
-
-    C --> D{Path matches?}
-    D -->|Yes| E[getProductById handler]
-    D -->|No| Z[Return 404]
-
-    E --> F[withAuth middleware]
-    F --> G[requireRole / requireOwnership]
-    G -->|Authorized| H[getProductByIdModel]
-
-    H --> I[(PostgreSQL)]
-    I --> H
-    H --> J[Return product JSON]
-    J --> K[Send Response to Client]
-
-    G -->|Not authorized| Y[Return 403]
-    F -->|Not authenticated| X[Return 401]
-```
-
----
-
 ## 📦 Order APIs
 
 ---
@@ -1439,3 +1352,91 @@ Content-Type: application/json
 }
 ```
 
+
+
+---
+
+## 🧠 Technical Note: No Express – Custom Middleware & Routing
+
+This backend does not use Express or any framework.  
+Instead, it relies entirely on Node.js's native `http` module and a custom middleware architecture using a central `router.js`.
+
+### 🛣️ Routing
+
+All routes are defined using regular expressions in a central routing list inside `router.js`. URL parameters are extracted manually:
+
+```js
+const url = new URL(req.url, `http://${req.headers.host}`);
+req.query = url.searchParams;
+req.params = url.pathname.match(/^\/api\/products\/(\d+)$/)?.slice(1) || [];
+```
+
+### 📦 Body Parsing
+
+The body is parsed manually without helper libraries. Example:
+
+```js
+let body = '';
+let bodySize = 0;
+const MAX_BODY_SIZE = 1e6;
+
+req.on('data', chunk => {
+  bodySize += chunk.length;
+  if (bodySize > MAX_BODY_SIZE) {
+    // Payload too large
+  }
+  body += chunk;
+});
+
+req.on('end', () => {
+  const data = JSON.parse(body);
+});
+```
+
+### 🔐 Authentication & Authorization
+
+- Authentication is handled via JWT stored in cookies using the `withAuth.js` middleware.
+- Authorization (e.g., role checks or ownership) is enforced with composable middlewares like `requireRole`, `requireOwnership`, and `requireValidatedUser`.
+- Middleware composition is managed via wrapper functions like `and()` and `or()` from `combine.js`.
+
+Example:
+
+```js
+handler: withAuth(
+  or(
+    and(requireRole(1), requireValidatedUser),
+    and(requireOwnership(...), requireValidatedUser)
+  )(actualHandler)
+)
+```
+
+### ✅ Objective
+
+- Full control over the request lifecycle
+- Zero overhead from external frameworks
+- Ideal for educational projects or full transparency
+---
+
+## 📊 Exampel Data Flow Diagram
+
+```mermaid
+graph TD
+    A[Client Request: /api/products/:id] -->|HTTP GET| B[Node.js http server]
+    B --> C[router.js]
+
+    C --> D{Path matches?}
+    D -->|Yes| E[getProductById handler]
+    D -->|No| Z[Return 404]
+
+    E --> F[withAuth middleware]
+    F --> G[requireRole / requireOwnership]
+    G -->|Authorized| H[getProductByIdModel]
+
+    H --> I[(PostgreSQL)]
+    I --> H
+    H --> J[Return product JSON]
+    J --> K[Send Response to Client]
+
+    G -->|Not authorized| Y[Return 403]
+    F -->|Not authenticated| X[Return 401]
+```
