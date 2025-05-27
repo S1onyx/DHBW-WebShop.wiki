@@ -35,6 +35,11 @@ The backend is a lightweight **Node.js server without Express**, meaning all rou
 | POST    | /api/carts/items                          | Produkt zum Warenkorb hinzufügen      | ✅ (Customer)     |
 | PUT     | /api/carts/items                          | Produktmenge im Warenkorb ändern      | ✅ (Customer)     |
 | DELETE  | /api/carts/items                          | Produkt aus Warenkorb entfernen       | ✅ (Customer)     |
+| GET     | /api/products/:id/reviews                 | Alle Reviews eines Produkts anzeigen  | ❌                |
+| POST     | /api/products/:id/reviews                | Review für Produkt posten             | ❌|
+| PUT     | /api/products/reviews/:id                 | Review bearbeiten                     | ✅ (Owner/Admin)  |
+| DELETE     | /api/products/reviews/:id              | Review löschen                        | ✅ (Owner/Seller des Produkts)  |
+
 
 ---
 
