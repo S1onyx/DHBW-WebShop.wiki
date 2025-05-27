@@ -38,8 +38,10 @@ The backend is a lightweight **Node.js server without Express**, meaning all rou
 | GET     | /api/products/:id/reviews                 | Alle Reviews eines Produkts anzeigen  | ❌                |
 | POST     | /api/products/:id/reviews                | Review für Produkt posten             | ❌|
 | PUT     | /api/products/reviews/:id                 | Review bearbeiten                     | ✅ (Owner/Admin)  |
-| DELETE     | /api/products/reviews/:id              | Review löschen                        | ✅ (Owner/Seller des Produkts)  |
-
+| DELETE     | /api/products/reviews/:id              | Review löschen                        | ✅ (Owner/Involved Seller)  |
+| GET     | /api/orders                               | Bestellungen auflisten                | ❌                |
+| POST     | /api/orders                              | Bestellung aufgeben                   | ✅ (Customer)     |
+| PUT     | /api/orders/:id                           | Bestellungsstatus ändern              | ✅ (Admin/Involved Seller)  |
 
 ---
 
@@ -1256,4 +1258,184 @@ graph TD
 
 ---
 
+## 📦 Order APIs
+
+---
+
+### `GET /api/orders`
+
+**Beschreibung**  
+Gibt eine Liste von Bestellungen zurück. Welche Daten einsehbar sind, hängt von der Rolle des Nutzers ab:
+
+- **Kunden (roleId 3):** sehen ihre eigenen Bestellungen.
+- **Verkäufer (roleId 2):** sehen Verkäufe ihrer Produkte.
+- **Admins (roleId 1):** müssen `product_id` angeben, um Verkäufe zu einem Produkt einzusehen.
+
+Optional kann ein `status`-Filter übergeben werden.
+
+**Query-Parameter:**
+
+| Parameter     | Typ     | Beschreibung                                      | Beispiel |
+|---------------|---------|---------------------------------------------------|----------|
+| `product_id`  | int     | Erforderlich für Admins, sonst ignoriert          | `5`      |
+| `status`      | int     | Optionaler Status-Filter                          | `2`      |
+
+**Erfolgreiche Antwort (Beispiel Kunde)**
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "order_id": 182,
+      "order_date": "2025-05-27T10:14:11.953Z",
+      "total_price": "663.07",
+      "status": "Pending",
+      "items": [
+        {
+          "product_id": 5,
+          "name": "PixelNFT #5",
+          "unit_price": 252.19,
+          "quantity": 1
+        },
+        {
+          "product_id": 1,
+          "name": "PixelNFT #1",
+          "unit_price": 102.72,
+          "quantity": 4
+        }
+      ]
+    }
+  ]
+}
+```
+
+**Fehlerfälle**
+
+| Code | Fehler                             | Beschreibung                                                      |
+|------|------------------------------------|-------------------------------------------------------------------|
+| 400  | Invalid status ID                  | Ungültiger `status`-Wert                                          |
+| 400  | Missing product_id for admin       | Admin-Request ohne `product_id`                                   |
+| 404  | Keine Bestellungen mit Status      | Status angegeben, aber keine passende Bestellung vorhanden        |
+| 500  | Server error                       | Interner Fehler beim Abrufen der Bestellungen                     |
+
+---
+
+### `POST /api/orders`
+
+**Beschreibung**  
+Erstellt eine neue Bestellung aus dem aktuellen Warenkorb des Nutzers. Prüft, ob genügend Lagerbestand vorhanden ist.
+
+**Body:** _(nicht erforderlich)_
+
+Nur eingeloggte Kunden können Bestellungen aufgeben.
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "data": {
+    "order_id": 183,
+    "order_date": "2025-05-27T10:45:24.149Z",
+    "total_price": 102.72,
+    "status": "Pending",
+    "items": [
+      {
+        "product_id": 1,
+        "name": "PixelNFT #1",
+        "unit_price": 102.72,
+        "quantity": 1
+      }
+    ]
+  }
+}
+```
+
+**Fehlerfälle**
+
+| Code | Fehler                            | Beschreibung                                                       |
+|------|-----------------------------------|--------------------------------------------------------------------|
+| 400  | Cart is empty                     | Warenkorb ist leer                                                 |
+| 409  | Insufficient stock                | Lagerbestand reicht für ein oder mehrere Produkte nicht aus        |
+| 500  | Server error during order creation| Interner Fehler bei der Auftragserstellung                         |
+
+---
+
+### `PUT /orders/:orderId`
+
+**Beschreibung** 
+Aktualisiert den Status einer Bestellung.
+
+---
+
+## Request
+
+- **Methode:** `PUT`
+- **Pfadparameter:**
+  - `orderId` – *number* – Die ID der zu aktualisierenden Bestellung
+- **Header:**
+  - `Authorization: Bearer <token>` – Muss entweder ein Admin oder der zugehörige Verkäufer sein
+- **Body:** `application/json`
+
+```
+{
+  "status_id": 2
+}
+```
+
+## Response
+
+- **Erfolgreiche Antwort:**
+
+**Status:** `200 OK`
+
+```
+{
+  "success": true,
+  "message": "Order status updated successfully",
+  "data": {
+    "order_id": 183,
+    "new_status_id": 2
+  }
+}
+```
+
+- **Fehlermeldungen:**
+
+| Statuscode | Fehlernachricht                                      | Beschreibung                                                 |
+|------------|------------------------------------------------------|--------------------------------------------------------------|
+| 400        | Invalid order ID                                     | Ungültige `orderId`                                          |
+| 400        | Missing or invalid status_id                         | Ungültige oder fehlende `status_id` im Body                  |
+| 400        | Invalid status_id – does not exist in order_status   | Die angegebene `status_id` existiert nicht                   |
+| 404        | Order not found                                      | Es existiert keine Bestellung mit dieser `orderId`           |
+| 413        | Payload too large                                    | Der Body überschreitet das Limit von 1MB                     |
+| 500        | Server error during status update                    | Interner Serverfehler                                        |
+
+## Beispiel
+
+### Request
+
+```
+PUT /orders/183
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "status_id": 2
+}
+```
+
+### Response
+
+```
+{
+  "success": true,
+  "message": "Order status updated successfully",
+  "data": {
+    "order_id": 183,
+    "new_status_id": 2
+  }
+}
+```
 
