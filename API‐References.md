@@ -55,21 +55,23 @@ The API runs locally at `http://localhost:3000/`.
 
 ---
 
+
 ### `GET /api/products`
 
 **Beschreibung**  
-Gibt eine Liste aller Produkte zurück. Optional kann gefiltert und sortiert werden.
+Gibt eine Liste aller Produkte zurück. Optional kann gefiltert und sortiert werden. Wenn eine `category` angegeben wird, werden alle Produkte dieser Kategorie **und ihrer Unterkategorien** zurückgegeben. Zusätzlich enthält die Antwort Informationen zur ausgewählten Kategorie.
 
 **Query Parameters (optional):**
 
-| Parameter  | Beschreibung                        | Optionen / Beispiel           |
-|------------|--------------------------------------|-------------------------------|
-| `minPrice` | Minimaler Preis                      | `minPrice=10`                 |
-| `maxPrice` | Maximaler Preis                      | `maxPrice=100`                |
-| `name`     | Filter nach Produkt- oder Kategoriename | `name=pixel`              |
-| `inStock`  | Nur Produkte mit Lagerbestand        | `inStock=true`                |
-| `sort`     | Sortierfeld                          | `price`, `name`               |
-| `order`    | Sortierrichtung                      | `asc`, `desc`                 |
+| Parameter   | Beschreibung                                   | Optionen / Beispiel           |
+|-------------|-------------------------------------------------|-------------------------------|
+| `minPrice`  | Minimaler Preis                                 | `minPrice=10`                 |
+| `maxPrice`  | Maximaler Preis                                 | `maxPrice=100`                |
+| `name`      | Filter nach Produkt- oder Kategoriename         | `name=pixel`                  |
+| `inStock`   | Nur Produkte mit Lagerbestand                   | `inStock=true`                |
+| `sort`      | Sortierfeld                                     | `price`, `name`               |
+| `order`     | Sortierrichtung                                 | `asc`, `desc`                 |
+| `category`  | Kategorie-ID (inkl. aller Unterkategorien)      | `category=3`                  |
 
 **Erfolgreiche Antwort**
 
@@ -84,17 +86,26 @@ Gibt eine Liste aller Produkte zurück. Optional kann gefiltert und sortiert wer
       "price": 25.00,
       "image_url": "/uploads/products/abc.png"
     }
-  ]
+  ],
+  "category": {
+    "id": 3,
+    "name": "Kunst",
+    "children": [
+      { "id": 4, "name": "Pixel Art", "children": [] },
+      { "id": 5, "name": "3D-Kunst", "children": [] }
+    ]
+  }
 }
 ```
 
 **Fehlerfälle**
 
-| Code | Beschreibung                 |
-|------|------------------------------|
-| 500  | Serverfehler beim Abruf      |
+| Code | Beschreibung                            |
+|------|-----------------------------------------|
+| 400  | Ungültige Kategorie-ID (kein Integer)   |
+| 404  | Kategorie nicht gefunden                |
+| 500  | Serverfehler beim Abruf                 |
 
----
 
 ### `GET /api/products/:id`
 
