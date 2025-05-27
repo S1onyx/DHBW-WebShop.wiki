@@ -18,6 +18,7 @@ The backend is a lightweight **Node.js server without Express**, meaning all rou
 | POST    | /api/auth/resend-verification             | Bestätigungslink erneut senden        | ❌                |
 | GET     | /api/products                             | Alle Produkte abrufen                 | ❌                |
 | GET     | /api/products/:id                         | Einzelnes Produkt abrufen             | ❌                |
+| POST    | /api/products                             | Neues Produkt hinzufügen              | ✅ (Seller/Admin) |
 | PUT     | /api/products/:id                         | Produkt bearbeiten                    | ✅ (Seller/Admin) |
 | DELETE  | /api/products/:id                         | Produkt löschen                       | ✅ (Owner/Admin)  |
 | POST    | /api/products/:id/images                  | Bild zum Produkt hinzufügen           | ✅ (Owner/Admin)  |
@@ -148,6 +149,52 @@ Gibt alle Details eines bestimmten Produkts zurück (inkl. Bilder und Bewertunge
 |------|--------------------------|
 | 404  | Produkt nicht gefunden   |
 | 500  | Serverfehler             |
+
+---
+
+### `POST /api/products`
+
+**Beschreibung**  
+Legt ein neues Produkt an. Nur Admins oder Verkäufer dürfen Produkte erstellen. Admins müssen zusätzlich den `seller_id` angeben.
+
+**Formulardaten (multipart/form-data):**
+
+| Feld         | Beschreibung                                         | Beispielwert         |
+|--------------|------------------------------------------------------|----------------------|
+| `name`       | Name des Produkts (erforderlich)                     | `Pixel Art #5`       |
+| `description`| Beschreibung des Produkts (erforderlich)             | `Limitierte Kunst`   |
+| `price`      | Preis des Produkts in EUR ≥ 0 (erforderlich)         | `19.99`              |
+| `stock`      | Lagerbestand (Ganzzahl ≥ 0, erforderlich)            | `10`                 |
+| `category_id`| ID der Kategorie (optional)                          | `3`                  |
+| `image`      | Hauptbild des Produkts (JPEG/PNG, erforderlich)      | Datei-Upload         |
+| `seller_id`  | ID des Verkäufers (nur bei Admins erforderlich)      | `5`                  |
+
+**Erfolgreiche Antwort**
+
+```json
+{
+  "success": true,
+  "message": "Product created",
+  "data": {
+    "id": 42,
+    "name": "Pixel Art #5",
+    "description": "Limitierte Kunst",
+    "price": 19.99,
+    "stock": 10,
+    "category_id": 3,
+    "imageUrl": "/uploads/products/1716815803-789456123.png"
+  }
+}
+```
+
+**Fehlerfälle**
+
+| Code | Beschreibung                                       |
+|------|----------------------------------------------------|
+| 400  | Fehlende Felder, ungültige Werte, kein Bild        |
+| 403  | Unzurecht versucht, Produkt zu erstellen           |
+| 404  | Kategorie oder Verkäufer nicht gefunden            |
+| 500  | Serverfehler beim Erstellen                        |
 
 ---
 
