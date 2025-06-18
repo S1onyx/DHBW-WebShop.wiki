@@ -34,6 +34,11 @@ erDiagram
     varchar city
     varchar country
     timestamp created_at
+    text verification_token
+    text reset_token
+    timestamp reset_expires
+    text login_code
+    timestamp login_code_expires
   }
   roles {
     int id PK
