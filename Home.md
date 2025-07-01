@@ -4,6 +4,14 @@ This wiki explains how to get started, configure, and run the DHBW WebShop.
 
 ---
 
+```bash
+cloc . \
+  --exclude-dir=node_modules,dist,build,coverage,.git,logs,public,__tests__,test \
+  --exclude-ext=json,lock,yml,yaml \
+```
+
+---
+
 ## 🔧 Requirements
 
 - Docker & Docker Compose
