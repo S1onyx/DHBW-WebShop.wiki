@@ -209,7 +209,34 @@ the INSETS will be executed in this special order
 - `reviews`
 - `wishlistPermissions`
 
+### User Data Seed
 
+This SQL script inserts initial user data into the users table. The users are categorized into three roles: Admins, Sellers, and Customers. Each user entry includes personal information, login credentials, role assignments, and address details.
+
+Roles and Credentials
+Admins (role_id = 1)
+
+Username examples: admin1, admin2, etc.
+
+Password hash corresponds to password: Admin123!
+
+Status can be active (1) or inactive (2).
+
+Sellers (role_id = 2)
+
+Username examples: seller1, seller2, etc.
+
+Password hash corresponds to password: Seller123!
+
+Status can be active (1) or inactive (2).
+
+Customers (role_id = 3)
+
+Username examples: customer1, customer2, etc.
+
+Password hash corresponds to password: Customer123!
+
+Status can be active (1) or inactive (2).
 
 This allows you to test the webshop locally with realistic records.
 
