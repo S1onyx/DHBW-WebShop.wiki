@@ -18,7 +18,7 @@ flowchart TD
   end
 
   DB -- "postgres://postgres:postgres@localhost:5432/webshop<br/>Port: 5432" --> BACKEND
-  BACKEND -- "http://localhost:3000/api/* Endpunkte<br/>Port: 3000" --> FRONTEND
+  BACKEND -- "localhost:3000/api/*<br/>Port: 3000"--> FRONTEND
   FRONTEND -- "HTML/CSS/JS<br/>Port: 1337" --> User
   BACKEND -- "SMTP (Port 1025)<br/>Web UI (Port 8025)" --> MAILPIT
 
