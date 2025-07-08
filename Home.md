@@ -4,6 +4,7 @@ This wiki explains how to get started, configure, and run the DHBW WebShop.
 
 ---
 
+Command to get all lines and files of code that are in the project
 ```bash
 cloc . \
   --exclude-dir=node_modules,dist,build,coverage,.git,logs,public,__tests__,test \
