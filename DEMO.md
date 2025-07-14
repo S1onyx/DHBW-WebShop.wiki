@@ -2,14 +2,15 @@
 ## Architekturschaubild
 ## ERM
 ## Bruno
-## CI/CD Pipeline
-## Demo
+## Short Demo
 ### Signup
 ### Login
 ### Customer
 ### Seller
 ### Admin
 ## Insights
+## CI/CD Pipeline
+## Interactive Part
 
 <img width="1367" height="842" alt="Bildschirmfoto 2025-07-14 um 14 28 39" src="https://github.com/user-attachments/assets/f6b39ec8-df94-4df9-bb67-572b158ded9f" />
 
